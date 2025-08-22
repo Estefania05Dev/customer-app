@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="header">
+    <h2>Gestión de Clientes</h2>
+    <button class="btn-new">
+      <i class="bi bi-person-plus"></i> Nuevo Cliente
+    </button>
+  </div>
+
+  <!-- Estado de carga -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando clientes...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert-error">
+    <i class="bi bi-exclamation-triangle-fill"></i> {{ error }}
+  </div>
+
+  <!-- Tabla de clientes -->
+  <div *ngIf="!loading">
+    <div class="table-wrapper">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let customer of customers">
+            <td>{{ customer.id }}</td>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.documentNumber }}</td>
+            <td>{{ customer.email }}</td>
+            <td>{{ customer.phone || 'N/A' }}</td>
+            <td class="actions">
+              <button class="btn-view"><i class="bi bi-eye"></i></button>
+              <button class="btn-edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn-delete" (click)="deleteCustomer(customer.id)"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+
+          <!-- 10 registros de ejemplo hardcodeados -->
+          <tr *ngFor="let demo of demoCustomers">
+            <td>{{ demo.id }}</td>
+            <td>{{ demo.name }}</td>
+            <td>{{ demo.documentNumber }}</td>
+            <td>{{ demo.email }}</td>
+            <td>{{ demo.phone }}</td>
+            <td class="actions">
+              <button class="btn-view"><i class="bi bi-eye"></i></button>
+              <button class="btn-edit"><i class="bi bi-pencil"></i></button>
+              <button class="btn-delete"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
